@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  background:#0f0f0f;
+  color:white;
+  font-family:Segoe UI, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* ===== ROMANTIC BACKGROUND ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top, #ff4d6d22, transparent 60%),
+    radial-gradient(circle at bottom, #ff8fa322, transparent 60%);
+  z-index:-2;
+}
+
+/* ===== FLOATING HEART ANIMATION ===== */
+.floating-hearts{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+.floating-hearts span{
+  position:absolute;
+  bottom:-60px;
+  width:30px;
+  height:30px;
+  background:url("assets/floating_heart.png") center/contain no-repeat;
+  animation:floatUp linear infinite;
+  opacity:.6;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:0;}
+  to{transform:translateY(-120vh);opacity:1;}
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{
+  display:none;
+  text-align:center;
+  animation:fade .5s ease;
+}
+.page.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== BUTTONS ===== */
+button{
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+.primary{background:#ff4d6d;color:white;}
+.secondary{background:#444;color:white;}
+
+img{max-width:220px;margin:20px 0;}
+
+/* ===== HEART SELECTION ===== */
+.heart-box{
+  display:flex;
+  gap:35px;
+  justify-content:center;
+  margin-top:25px;
+}
+.heart-img{
+  width:90px;
+  cursor:pointer;
+}
+.heart-img.opening{
+  animation:heartOpen .9s ease forwards;
+}
+@keyframes heartOpen{
+  0%{transform:scale(1);}
+  30%{transform:scale(1.15);}
+  55%{transform:scale(.95);}
+  100%{
+    transform:scale(1.3);
+    opacity:0;
+    filter:drop-shadow(0 0 20px #ff4d6d);
+  }
+}
+
+/* ===== NORMAL PHOTO GALLERY (Heart 2) ===== */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.gallery img{
+  width:150px;
+  height:200px;
+  object-fit:cover;
+  margin:12px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+  transition:transform .3s ease;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* ===== TICKETS ===== */
+.ticket-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.ticket-grid img{
+  width:100%;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="floating-hearts">
+  <span style="left:15%;animation-duration:14s;"></span>
+  <span style="left:45%;animation-duration:18s;"></span>
+  <span style="left:75%;animation-duration:22s;"></span>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h2>Hey! I made something for you.<br>Do you wanna see?</h2>
+  <button class="primary" onclick="go('p2')">Yes</button>
+  <button class="secondary" onclick="go('no1')">No</button>
+</div>
+
+<!-- NO PAGE -->
+<div class="page" id="no1">
+  <img src="stickers/cat_angry.png">
+  <h2>HOW dare you?</h2>
+  <button class="primary" onclick="go('p1')">Try Again</button>
+</div>
+
+<!-- YES PAGE -->
+<div class="page" id="p2">
+  <img src="stickers/hug.png">
+  <h2>Let's go</h2>
+  <button class="primary" onclick="go('p3')">Check here</button>
+</div>
+
+<!-- VALENTINE QUESTION -->
+<div class="page" id="p3">
+  <img src="stickers/romantic.png">
+  <h2>Will you be my Valentine?</h2>
+  <button class="primary" onclick="go('p4')">For Sure</button>
+  <button class="secondary" onclick="go('no2')">Not at all</button>
+</div>
+
+<!-- ANGRY PAGE -->
+<div class="page" id="no2">
+  <img src="stickers/angry.png">
+  <h2>Tune naa kese bolaa?</h2>
+  <button class="primary" onclick="go('p3')">Try Again</button>
+</div>
+
+<!-- HEART CHOICE PAGE -->
+<div class="page" id="p4">
+  <h2>Choose one</h2>
+  <div class="heart-box">
+    <img src="assets/black_heart.png" class="heart-img" onclick="openHeart(this,'heart1')">
+    <img src="assets/black_heart.png" class="heart-img" onclick="openHeart(this,'heart2')">
+    <img src="assets/black_heart.png" class="heart-img" onclick="openHeart(this,'heart3')">
+  </div>
+</div>
+
+<!-- HEART 1 -->
+<div class="page" id="heart1">
+  <p>
+    I just want you to know how much I love you and care for you. You mean a lot to me, more than I can explain in words. I always think about your happiness and your well-being, and I genuinely want the best for you. Being with you made me feel safe, valued, and understood. No matter what happens, my feelings for you were real and pure, and I will always be grateful for the moments we shared and the love I had for you.
+  </p>
+  <button class="primary">I love you</button><br>
+  <button class="secondary" onclick="go('p4')">Back</button>
+</div>
+
+<!-- HEART 2 (NORMAL PHOTOS) -->
+<div class="page" id="heart2">
+  <div class="gallery">
+    <img src="hearts/photo1.png">
+    <img src="hearts/photo2.png">
+    <img src="hearts/photo3.png">
+    <img src="hearts/photo4.png">
+    <img src="hearts/photo5.png">
+    <img src="hearts/photo6.png">
+    <img src="hearts/photo7.png">
+    <img src="hearts/photo8.png">
+    <img src="hearts/photo9.png">
+    <img src="hearts/photo10.png">
+    <img src="hearts/photo11.png">
+    <img src="hearts/photo12.png">
+  </div>
+  <button class="secondary" onclick="go('p4')">Back</button>
+</div>
+
+<!-- HEART 3 -->
+<div class="page" id="heart3">
+  <div class="ticket-grid">
+    <img src="tickets/hugs.png">
+    <img src="tickets/movie.png">
+    <img src="tickets/kisses.png">
+    <img src="tickets/attention.png">
+    <img src="tickets/biwi.png">
+  </div>
+  <button class="secondary" onclick="go('p4')">Back</button>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openHeart(el,target){
+  el.classList.add("opening");
+  setTimeout(()=>{
+    go(target);
+    el.classList.remove("opening");
+    el.style.opacity=1;
+  },850);
+}
+</script>
+
+</body>
+</html>
